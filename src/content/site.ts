@@ -115,9 +115,9 @@ export const formats: readonly Format[] = [
     id: "vial",
     name: "Vial",
     description:
-      "Liquid and lyophilised. Stoppered under nitrogen, capped and inspected in line.",
+      "Liquid fill. Stoppered under nitrogen, capped and inspected in line.",
     fillRange: "2–100 ml",
-    attribute: "Liquid + lyo",
+    attribute: "Liquid",
     units: 40_000_000,
     unitLabel: "vials",
     lines: null,

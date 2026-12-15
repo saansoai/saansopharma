@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     "contract pharmaceutical manufacturing",
     "fill finish CDMO",
     "ampoule filling",
-    "lyophilised vials",
+    "liquid vial filling",
     "blow fill seal",
     "volatile anaesthetics manufacturer",
     "sevoflurane isoflurane desflurane halothane",
