@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import {
+  DEFAULT_OG_IMAGE,
+  ID,
+  SITE_URL,
+  breadcrumbSchema,
+  graph,
+  insightsListSchema,
+} from "@/content/schema";
+import { JsonLd } from "@/components/JsonLd";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -11,7 +20,45 @@ export const metadata: Metadata = {
   title: "Media",
   description:
     "Saanso Pharma in the field — CPHI India, TOSACON, AP APICON, and on-site at Eluru. Latest blogs, clinical notes and company news.",
+  keywords: [
+    "Saanso Pharma news",
+    "Saanso Pharma media",
+    "CPHI India",
+    "TOSACON 2025",
+    "AP APICON",
+    "pharmaceutical industry insights India",
+  ],
+  alternates: { canonical: "/media" },
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL}/media`,
+    title: "Saanso Pharma — Media",
+    description:
+      "Conference floors, clinical forums and on-site at Eluru, plus our research articles, clinical notes and company news.",
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
+
+/**
+ * Page-scoped graph. This page is the Insights hub, so it carries the article
+ * list that used to sit on the homepage — `insightsListSchema` is defined once
+ * in `schema.ts` and referenced by `@id` rather than restated here.
+ */
+const mediaGraph = graph(
+  {
+    "@type": "CollectionPage",
+    "@id": `${SITE_URL}/media#webpage`,
+    url: `${SITE_URL}/media`,
+    name: "Saanso Pharma — Media",
+    description: metadata.description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": ID.website },
+    about: { "@id": ID.organisation },
+    mainEntity: { "@id": insightsListSchema["@id"] },
+  },
+  insightsListSchema,
+  breadcrumbSchema([{ name: "Media", path: "/media" }]),
+);
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-IN", {
@@ -39,6 +86,7 @@ export default function MediaPage() {
 
   return (
     <>
+      <JsonLd data={mediaGraph} />
       <ScrollReveal />
       <DynamicInteractiveBackground />
       <Header />

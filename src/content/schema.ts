@@ -28,7 +28,39 @@ import {
   type Article,
 } from "./site";
 
-export const SITE_URL = "https://saansopharma.com";
+/**
+ * The canonical origin for every absolute URL the site emits — canonicals,
+ * `metadataBase`, OG tags, the sitemap, robots and every JSON-LD `@id`.
+ *
+ * `www.saanso.in` is the live origin: the apex `saanso.in` 301s to `www`, and
+ * `saansopharma.org` 301s here too, so `www` is the one address that does not
+ * redirect and is therefore the only valid canonical target.
+ *
+ * It must never point at `saansopharma.com` — that is a separate legacy site on
+ * different infrastructure, held by a third party. While this read `.com`, every
+ * page served from here carried `<link rel="canonical" href="…saansopharma.com">`,
+ * which is a direct instruction to credit that site instead of this one.
+ *
+ * Override with `NEXT_PUBLIC_SITE_URL` if the primary domain ever moves again.
+ */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
+  "https://www.saanso.in";
+
+/**
+ * The fallback social card.
+ *
+ * Next only inherits a parent `openGraph` block when the child sets none at
+ * all — any page that declares its own `openGraph` silently loses the layout's
+ * image. Every such page spreads this in, so a link to any page on the site
+ * previews with the facility shot rather than a bare grey box.
+ */
+export const DEFAULT_OG_IMAGE = {
+  url: "/images/facility.jpeg",
+  width: 1600,
+  height: 919,
+  alt: "The Saanso Pharma manufacturing facility at Eluru, Andhra Pradesh",
+} as const;
 
 /** Stable @ids, so every graph in the site points at one set of entities. */
 export const ID = {
@@ -136,6 +168,7 @@ export const organisationSchema = {
   slogan: company.tagline,
   description: company.positioning,
   email: contact.general,
+  telephone: contact.phone,
   sameAs: [contact.social.linkedin],
   address: [headOfficeAddress, plantAddress],
   location: { "@id": ID.plant },
@@ -147,6 +180,7 @@ export const organisationSchema = {
       "@type": "ContactPoint",
       contactType: "Business enquiries",
       email: contact.general,
+      telephone: contact.phone,
       areaServed: "IN",
       availableLanguage: ["en", "te", "hi"],
     },
@@ -174,6 +208,7 @@ export const plantSchema = {
   name: "Saanso Pharma manufacturing facility, Eluru",
   description: `${company.claim} Installed capacity of ${million(totalUnits)}+ units a year across ampoule, vial, blow-fill-seal and volatile anaesthetic lines.`,
   address: plantAddress,
+  telephone: contact.phone,
   image: `${SITE_URL}/images/facility.jpeg`,
   url: `${SITE_URL}/#capacity`,
   parentOrganization: { "@id": ID.organisation },

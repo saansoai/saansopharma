@@ -103,14 +103,14 @@ export function Header() {
         }`}
       >
         <div className="mx-auto flex h-18 max-w-[88rem] items-center justify-between gap-8 px-6 lg:px-10">
-          <a
+          <Link
             href="/"
             aria-label="Saanso Pharma — home"
             className="relative z-10 shrink-0"
             onClick={() => setMenuOpen(false)}
           >
             <Logo tone="dark" />
-          </a>
+          </Link>
 
           <nav
             ref={navRef}

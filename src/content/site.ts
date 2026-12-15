@@ -43,8 +43,14 @@ export const contact = {
   },
   general: "info@saansopharma.in",
   careers: "hr@saansopharma.in",
-  /** PENDING — no phone number exists anywhere on the legacy site. */
-  phone: null as string | null,
+  /**
+   * E.164, because that is the only format schema.org and Google's structured
+   * data parser accept. This is the number already published as the footer's
+   * "Chat on WhatsApp" action — the site's one public voice/WhatsApp line.
+   */
+  phone: "+917702777448",
+  /** The same number, formatted for display. */
+  phoneDisplay: "+91 77027 77448",
   /** PENDING — no social links exist anywhere on the legacy site. */
   social: {
     linkedin: "https://in.linkedin.com/company/saanso-pharma",

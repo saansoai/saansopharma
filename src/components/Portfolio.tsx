@@ -466,9 +466,9 @@ function CategoryOverlay({
               the mark itself — otherwise opening a category drops you onto a
               page with no idea whose it is. */}
           <div className="flex items-center justify-between gap-4 border-b border-rule py-3">
-            <a href="/" className="shrink-0 transition-opacity hover:opacity-70">
+            <Link href="/" onClick={dismiss} className="shrink-0 transition-opacity hover:opacity-70">
               <Logo tone="dark" />
-            </a>
+            </Link>
 
             <div className="flex items-center gap-3 sm:gap-5">
               {/* Stage lives in here too, so pipeline is one click away

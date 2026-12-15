@@ -32,6 +32,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      /**
+       * The Insights index moved here from the homepage, so this is the hub
+       * every article links back up to — it has to be crawlable in its own
+       * right, not reachable only through the nav.
+       */
+      url: `${SITE_URL}/media`,
+      lastModified: articleEntries.length
+        ? new Date(
+            Math.max(...articles.map((a) => new Date(a.date).getTime())),
+          )
+        : new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
     ...articleEntries,
   ];
 }

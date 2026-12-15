@@ -4,7 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { articles, contact } from "@/content/site";
 import { articleBodies, type Block } from "@/content/articles";
-import { articleSchema, breadcrumbSchema, graph } from "@/content/schema";
+import {
+  DEFAULT_OG_IMAGE,
+  articleSchema,
+  breadcrumbSchema,
+  graph,
+} from "@/content/schema";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
@@ -34,12 +39,14 @@ export async function generateMetadata({
       publishedTime: article.date,
       section: article.category,
       authors: ["Saanso Pharma"],
-      images: article.image ? [{ url: article.image }] : undefined,
+      /** Articles without their own figure still need a card image. */
+      images: article.image ? [{ url: article.image }] : [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: article.title,
       description: article.excerpt,
+      images: article.image ? [article.image] : [DEFAULT_OG_IMAGE.url],
     },
   };
 }

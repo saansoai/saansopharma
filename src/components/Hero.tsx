@@ -96,9 +96,19 @@ export function Hero() {
               </span>
             </div>
 
-            <h1 className="mt-3 font-display text-3xl sm:text-4xl font-normal leading-[1.08] tracking-tight text-ink-950">
+            {/*
+              The desktop block below carries the page's single <h1>. This is
+              the same headline for the mobile layout, so it keeps level-1
+              heading semantics for screen readers without emitting a second
+              <h1> tag for crawlers to count.
+            */}
+            <p
+              role="heading"
+              aria-level={1}
+              className="mt-3 font-display text-3xl sm:text-4xl font-normal leading-[1.08] tracking-tight text-ink-950"
+            >
               Working for a healthier world.
-            </h1>
+            </p>
 
             <p className="mt-2 text-sm sm:text-base font-serif italic text-brand-700 font-normal">
               Made as if a life depends on it.

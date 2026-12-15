@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ID, SITE_URL, breadcrumbSchema, graph } from "@/content/schema";
+import {
+  DEFAULT_OG_IMAGE,
+  ID,
+  SITE_URL,
+  breadcrumbSchema,
+  graph,
+} from "@/content/schema";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
@@ -26,6 +32,7 @@ export const metadata: Metadata = {
     title: "About Saanso Pharma",
     description:
       "Founded 2017. A ₹58.48 crore facility at Eluru with five specialised production lines, and a stated ambition to be India's leading name in pharmaceuticals by 2030.",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

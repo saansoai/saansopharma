@@ -11,6 +11,7 @@ import {
 } from "@/content/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { PowderCursor } from "@/components/PowderCursor";
+import { WebMcpTools } from "@/components/WebMcpTools";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -136,6 +137,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col overflow-x-hidden">
         <PowderCursor />
+        <WebMcpTools />
         {children}
       </body>
     </html>
